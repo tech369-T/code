@@ -1,0 +1,119 @@
+/* ---------- RESET ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ---------- BODY ---------- */
+body {
+    background: #070707;
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ---------- REALM ---------- */
+#realm {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* ---------- LOGO : CENTER → TOP ---------- */
+#logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    font-size: 48px;
+    letter-spacing: 1px;
+    animation: logo-settle 1.6s ease-in-out forwards;
+    animation-delay: 1.8s;
+}
+
+/* ---------- OCEAN : EMERGES FIRST ---------- */
+.ocean {
+    font-weight: 300;
+    opacity: 0;
+    transform: translateX(12px);
+    animation: ocean-emerge 1.2s ease-out forwards;
+    animation-delay: 3.2s;
+}
+
+/* ---------- φ : BIRTH FROM EMPTINESS ---------- */
+.phi {
+    margin-left: 8px;
+    font-weight: 600;
+    opacity: 0;
+    filter: blur(6px);
+    animation: phi-birth 1.8s ease-out forwards;
+}
+
+/* ---------- SEARCH : CENTER ---------- */
+#intent-input {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    max-width: 620px;
+
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.28);
+
+    padding: 14px;
+    font-size: 20px;
+    color: white;
+    outline: none;
+
+    opacity: 0;
+    animation: search-fade 1s ease forwards;
+    animation-delay: 4.6s;
+}
+
+/* ---------- ANIMATIONS ---------- */
+
+/* φ comes from emptiness */
+@keyframes phi-birth {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+        transform: scale(0.92);
+        text-shadow: none;
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+        transform: scale(1);
+        text-shadow: 0 0 14px rgba(255,255,255,0.25);
+    }
+}
+
+/* logo settles top-center */
+@keyframes logo-settle {
+    to {
+        top: 26px;
+        transform: translateX(-50%);
+        font-size: 32px;
+    }
+}
+
+/* ocean slides gently toward φ */
+@keyframes ocean-emerge {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* search invitation */
+@keyframes search-fade {
+    to {
+        opacity: 1;
+    }
+}
